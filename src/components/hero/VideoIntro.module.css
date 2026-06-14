@@ -1,0 +1,318 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 75% 20%, rgba(26, 54, 94, 0.22), transparent 58%),
+    radial-gradient(100% 60% at 10% 10%, rgba(255, 153, 61, 0.16), transparent 60%), #07090e;
+  color: #f4f4f3;
+}
+
+.ambientWrap,
+.foregroundWrap {
+  position: absolute;
+  inset: 0;
+}
+
+.ambientVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(34px) saturate(1.15) brightness(0.65);
+  transform: scale(1.16);
+}
+
+.foregroundWrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.foregroundWrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 10, 16, 0) 52%,
+    rgba(8, 10, 16, 0.14) 66%,
+    rgba(8, 10, 16, 0.24) 80%,
+    rgba(8, 10, 16, 0.28) 100%
+  );
+}
+
+.foregroundVideo {
+  width: min(1120px, 90vw);
+  height: min(78vh, 760px);
+  object-fit: cover;
+  border-radius: 24px;
+  opacity: 0.63;
+  filter: blur(0.6px) saturate(0.96) brightness(0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    linear-gradient(to top, rgba(6, 8, 13, 0.94), rgba(6, 8, 13, 0.5) 44%, rgba(6, 8, 13, 0.7)),
+    radial-gradient(110% 60% at 50% 15%, rgba(255, 146, 47, 0.2), transparent 60%),
+    radial-gradient(80% 65% at 90% 30%, rgba(108, 148, 255, 0.16), transparent 66%);
+}
+
+.layout {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(1.2rem, 2vw, 2.5rem) clamp(1rem, 3.2vw, 3.6rem);
+  gap: 1.25rem;
+}
+
+.content {
+  max-width: 820px;
+}
+
+.tagline {
+  margin: 0;
+  letter-spacing: 0.2em;
+  font-size: clamp(0.68rem, 0.7vw, 0.88rem);
+  font-weight: 600;
+  color: rgba(248, 248, 246, 0.9);
+}
+
+.name {
+  margin: 0.7rem 0 0;
+  line-height: 0.95;
+  font-size: clamp(2.8rem, 10vw, 8rem);
+  font-weight: 700;
+  display: grid;
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 1.35rem 0 0;
+  max-width: 68ch;
+  font-size: clamp(0.95rem, 1.2vw, 1.14rem);
+  line-height: 1.7;
+  color: rgba(234, 235, 240, 0.88);
+}
+
+.badges {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  padding: 0.4rem 0.66rem;
+  border-radius: 999px;
+  background: rgba(13, 15, 24, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.74rem;
+  letter-spacing: 0.03em;
+  backdrop-filter: blur(12px);
+  transition: transform 250ms ease, border-color 250ms ease;
+  animation: floatBadge 5.8s ease-in-out infinite;
+}
+
+.badge:nth-child(2n) {
+  animation-delay: 0.7s;
+}
+
+.badge:nth-child(3n) {
+  animation-delay: 1.15s;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 175, 93, 0.64);
+}
+
+
+.scrollIndicator {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 1.35rem;
+  z-index: 6;
+  background: transparent;
+  border: none;
+  color: rgba(248, 248, 244, 0.86);
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.controlsDock {
+  position: absolute;
+  z-index: 6;
+  right: clamp(0.8rem, 2.8vw, 2rem);
+  bottom: clamp(0.8rem, 2vw, 1.5rem);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controlButton {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(11, 14, 22, 0.62);
+  color: rgba(243, 245, 251, 0.92);
+  border-radius: 999px;
+  padding: 0.45rem 0.72rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+.soundHint {
+  position: absolute;
+  z-index: 6;
+  right: clamp(0.8rem, 2.8vw, 2rem);
+  top: clamp(0.8rem, 2vw, 1.6rem);
+  margin: 0;
+  padding: 0.4rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(12, 15, 24, 0.6);
+  color: rgba(243, 245, 251, 0.88);
+  letter-spacing: 0.04em;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+}
+
+.scrollText {
+  font-size: 0.72rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.scrollPulse {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 153, 57, 0.22));
+  animation: drop 1.55s ease-in-out infinite;
+}
+
+.videoFallback {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 25% 15%, rgba(255, 158, 68, 0.2), transparent 45%),
+    radial-gradient(circle at 78% 26%, rgba(110, 148, 255, 0.2), transparent 50%), #090b12;
+}
+
+.videoFallbackMessage {
+  width: min(800px, 90vw);
+  min-height: min(70vh, 560px);
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  border-radius: 20px;
+  padding: 1.2rem;
+  background-color: rgba(12, 14, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(235, 239, 248, 0.85);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+  position: relative;
+}
+
+.videoFallbackMessage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 10, 16, 0.9), rgba(8, 10, 16, 0.35) 40%, rgba(8, 10, 16, 0.18));
+}
+
+.videoFallbackMessage p {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes drop {
+  0% {
+    transform: scaleY(0.45);
+    transform-origin: top;
+    opacity: 0.44;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: center;
+    opacity: 0.95;
+  }
+  100% {
+    transform: scaleY(0.45);
+    transform-origin: bottom;
+    opacity: 0.44;
+  }
+}
+
+@keyframes floatBadge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (max-width: 960px) {
+  .layout {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .foregroundVideo {
+    width: 100vw;
+    height: 100vh;
+    opacity: 0.35;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .name {
+    font-size: clamp(2.4rem, 14vw, 4rem);
+  }
+
+  .subtitle {
+    line-height: 1.55;
+  }
+
+  .soundHint {
+    font-size: 0.62rem;
+  }
+
+  .controlsDock {
+    bottom: 1rem;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollPulse,
+  .badge {
+    animation: none;
+  }
+
+  .badge,
+  .scrollIndicator,
+  .controlButton {
+    transition: none;
+  }
+}
