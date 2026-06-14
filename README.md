@@ -31,3 +31,4 @@ Use an external AI talking-head tool (HeyGen, D-ID, Synthesia, or Runway) with:
 - Optional: export silent version if you prefer muted visual storytelling
 
 After export, rename to `aakhya-hero.mp4` and place in `public/videos/`.
+# aakhya-portfolio
